@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Three Read Math Helper</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #f4f6f8;
+      margin: 0;
+    }
+    #app {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #ccc;
+    }
+    #chat {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+    }
+    .msg {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+    }
+    .bot {
+      background: #e8f0fe;
+    }
+    .user {
+      background: #d1ffd6;
+      text-align: right;
+    }
+    #inputArea {
+      display: flex;
+      border-top: 1px solid #ccc;
+    }
+    input {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px;
+      border: none;
+      background: #4285f4;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div id="app">
+  <div id="chat"></div>
+  <div id="inputArea">
+    <input id="input" placeholder="Paste your math problem here..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+let step = 0;
+let problemText = "";
+
+function addMessage(text, cls) {
+  const div = document.createElement("div");
+  div.className = "msg " + cls;
+  div.innerText = text;
+  document.getElementById("chat").appendChild(div);
+  document.getElementById("chat").scrollTop = 999999;
+}
+
+function sendMessage() {
+  const input = document.getElementById("input");
+  const text = input.value.trim();
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  process(text);
+}
+
+function process(text) {
+
+  // FIRST MESSAGE = problem
+  if (step === 0) {
+    problemText = text;
+    step = 1;
+
+    addMessage(
+      "✅ Let's use the THREE READ STRATEGY!\n\n" +
+      "📘 First Read: What is the story about?\n\n" +
+      "Can you describe the situation in your own words? (No numbers yet!)",
+      "bot"
+    );
+    return;
+  }
+
+  // SECOND STEP
+  if (step === 1) {
+    step = 2;
+
+    addMessage(
+      "👍 Great!\n\n" +
+      "📗 Second Read: What are the quantities?\n\n" +
+      "What numbers do you see? What do they represent?",
+      "bot"
+    );
+    return;
+  }
+
+  // THIRD STEP
+  if (step === 2) {
+    step = 3;
+
+    addMessage(
+      "👏 Nice work!\n\n" +
+      "📕 Third Read: What is the question asking?\n\n" +
+      "What are we trying to find?",
+      "bot"
+    );
+    return;
+  }
+
+  // FINAL STEP
+  if (step === 3) {
+    step = 4;
+
+    addMessage(
+      "🚀 Awesome!\n\n" +
+      "Now let's solve it together.\n\n" +
+      "What operation do you think we should use? (add, subtract, multiply, divide)",
+      "bot"
+    );
+    return;
+  }
+
+  // HELP WITH OPERATIONS
+  if (step === 4) {
+    step = 5;
+
+    addMessage(
+      "🧠 Good thinking!\n\n" +
+      "Try setting up the equation.\n\n" +
+      "If you're stuck, type 'hint'.",
+      "bot"
+    );
+    return;
+  }
+
+  // HINT SYSTEM
+  if (text.toLowerCase().includes("hint")) {
+    addMessage(
+      "💡 Hint:\n\n" +
+      "Look at the numbers in the problem and think about what is happening.\n" +
+      "Are things being combined, taken away, compared, or grouped?",
+      "bot"
+    );
+    return;
+  }
+
+  // FINAL FEEDBACK
+  if (step >= 5) {
+    addMessage(
+      "✅ Nice effort!\n\n" +
+      "If you'd like to try another problem, paste it now!",
+      "bot"
+    );
+    step = 0;
+    return;
+  }
+}
+
+// START MESSAGE
+addMessage(
+  "👋 Hi! I'm your Three Read Math Helper.\n\n" +
+  "Paste a word problem to get started!",
+  "bot"
+);
+</script>
+
+</body>
+</html>
+``
